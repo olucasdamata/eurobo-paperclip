@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "companyId": "<UUID da organização Paperclip>",
+  "ownerUserId": "local-board",
+  "codexExecutable": "codex",
+  "codexHome": "<caminho absoluto do seu Codex Home>",
+  "workspaceDirectory": "<caminho absoluto para novas threads>",
+  "dataDirectory": "<caminho absoluto exclusivo do plugin>",
+  "desktopControlSocket": null,
+  "references": {}
+}

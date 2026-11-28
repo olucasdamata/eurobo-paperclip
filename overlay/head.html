@@ -1,0 +1,19 @@
+    <!-- EUROBO_OVERLAY_START -->
+    <script>
+      (() => {
+        if (location.search || location.hash) return;
+        const path = location.pathname.replace(/\/+$/, "");
+        const workspace = path.match(/^\/([a-z][a-z0-9-]*)\/dashboard$/i);
+        if (path === "" || path === "/index.html" || path === "/dashboard" || workspace) {
+          const url = new URL("/visao-projetos/", location.origin);
+          if (workspace) url.searchParams.set("workspace", workspace[1].toUpperCase());
+          location.replace(url);
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/eurobo-local/favicon.png">
+    <link rel="apple-touch-icon" href="/eurobo-local/apple-touch-icon.png">
+    <link rel="stylesheet" href="/eurobo-local/interface.css">
+    <link rel="stylesheet" href="/eurobo-local/composer.css">
+    <script type="module" src="/eurobo-local/interface.js"></script>
+    <!-- EUROBO_OVERLAY_END -->

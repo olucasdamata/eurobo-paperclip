@@ -1,0 +1,80 @@
+.eurobo-native-composer-hidden { display: none !important; }
+.eurobo-thread-composer {
+  display: grid;
+  gap: 8px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  padding: 12px 14px;
+}
+.eurobo-thread-composer form { display: grid; gap: 8px; }
+.eurobo-timeline-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-block: 1.25rem 0;
+}
+.eurobo-timeline-message.is-human { align-items: flex-end; }
+.eurobo-timeline-author { font-size: .875rem; font-weight: 600; padding-inline: 4px; }
+.eurobo-timeline-bubble {
+  max-width: 85%;
+  padding: .5rem .875rem;
+  border-radius: 1rem 1rem 1rem .125rem;
+  background: var(--bubble-agent, var(--muted));
+  color: var(--foreground);
+  font-size: .875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.eurobo-timeline-message.is-human .eurobo-timeline-bubble {
+  border-radius: 1rem 1rem .125rem 1rem;
+  background: var(--liveness-blue, #2458d3);
+  color: white;
+}
+.eurobo-timeline-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-inline: 4px;
+  color: var(--muted-foreground);
+  font-size: .72rem;
+}
+.eurobo-thread-composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  resize: vertical;
+  padding: 4px;
+  font: inherit;
+}
+.eurobo-thread-controls { display: flex; justify-content: space-between; gap: 8px; }
+.eurobo-thread-controls select {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--foreground);
+  background: var(--background);
+}
+.eurobo-thread-controls button {
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--foreground);
+  color: var(--background);
+  white-space: nowrap;
+}
+.eurobo-thread-controls button:disabled { opacity: .5; }
+.eurobo-thread-status, .eurobo-thread-links, .eurobo-original-toggle { font-size: .78rem; }
+.eurobo-thread-status:empty { display: none; }
+.eurobo-thread-links:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px 12px; max-height: 4rem; overflow: auto; }
+.eurobo-thread-link { text-decoration: underline; text-underline-offset: 3px; }
+.eurobo-original-toggle { justify-self: start; color: var(--muted-foreground); }
+@media(max-width: 380px) {
+  .eurobo-thread-controls { flex-wrap: wrap; }
+  .eurobo-thread-controls select { flex-basis: 100%; }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Visão de projetos | EuRobô.IA</title>
+  <link rel="icon" href="/eurobo-local/favicon.png">
+  <link rel="stylesheet" href="./painel.css">
+  <script type="module" src="./painel.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" data-native-path="/issues/all"><img src="/eurobo-local/logo.png" alt=""> EuRobô.IA</a>
+    <button id="refresh" class="control" type="button">Atualizar</button>
+  </header>
+  <main>
+    <nav id="company-nav" aria-label="Navegação por empresa" hidden>
+      <a id="all-companies" class="native" href="./">← Todas as empresas e frentes</a>
+    </nav>
+    <header class="titlebar">
+      <div><h1 id="view-title" tabindex="-1">Projetos por empresa</h1><p id="summary" role="status" aria-live="polite">Carregando a visão…</p></div>
+      <a class="native" href="/" data-native-path="/projects">Lista de projetos ↗</a>
+    </header>
+    <div class="filters" role="search" aria-label="Filtrar a visão">
+      <label id="workspace-control" hidden>Organização <select id="workspace" class="control"></select></label>
+      <input id="search" class="control" type="search" aria-label="Buscar empresas, projetos ou tarefas" placeholder="Buscar empresas, projetos ou tarefas…">
+      <select id="filter" class="control" aria-label="Filtrar por situação">
+        <option value="all">Todas as situações</option>
+        <option value="in_progress">Em andamento</option>
+        <option value="blocked">Com bloqueios</option>
+        <option value="in_review">Em revisão</option>
+        <option value="done">Com tarefas concluídas</option>
+      </select>
+      <label class="multiple"><input id="multiple" type="checkbox"> Só projetos com várias tarefas</label>
+    </div>
+    <div id="message" hidden></div>
+    <section id="projects" class="grid" aria-label="Empresas e frentes"></section>
+  </main>
+  <dialog id="details" aria-labelledby="detail-title">
+    <header class="drawer-header">
+      <div><h2 id="detail-title"></h2><p id="detail-count"></p></div>
+      <form method="dialog"><button class="control" type="submit" aria-label="Fechar tarefas">Fechar</button></form>
+    </header>
+    <p id="project-description" hidden></p>
+    <div id="task-groups"></div>
+    <footer class="drawer-footer"><a class="native" id="project-link">Abrir projeto na EuRobô.IA ↗</a></footer>
+  </dialog>
+  <template id="company-template">
+    <article class="card company-card">
+      <a class="company-link">
+        <h2></h2>
+        <p class="company-count"></p>
+        <span class="company-action">Ver projetos <span aria-hidden="true">→</span></span>
+      </a>
+    </article>
+  </template>
+  <template id="card-template">
+    <article class="card">
+      <header class="card-head"><h2></h2><span class="project-status"></span></header>
+      <div class="snapshot">
+        <div class="ring"><strong></strong><span>concluído</span></div>
+        <div class="metrics"></div>
+      </div>
+      <div class="segments" aria-hidden="true"></div>
+      <button class="expand" type="button"><span class="task-total"></span><span>Abrir tarefas <span aria-hidden="true">↗</span></span></button>
+    </article>
+  </template>
+</body>
+</html>
